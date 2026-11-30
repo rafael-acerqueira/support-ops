@@ -36,6 +36,9 @@ from supportops_api.infrastructure.suggestions import (
     BasicTicketKnowledgeRetriever,
     get_response_suggestion_generator_from_env,
 )
+from supportops_api.infrastructure.suggestions.heuristic_knowledge_reranker import (
+    HeuristicKnowledgeReranker,
+)
 
 
 def get_document_repository(
@@ -95,6 +98,7 @@ def get_ticket_knowledge_retriever(
     return BasicTicketKnowledgeRetriever(
         repository,
         embedding_generator,
+        reranker=HeuristicKnowledgeReranker(),
         min_relevance_score=_get_float_env("KNOWLEDGE_MIN_RELEVANCE_SCORE", 0.45),
     )
 
