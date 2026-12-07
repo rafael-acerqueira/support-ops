@@ -1,4 +1,5 @@
-from uuid import UUID
+from dataclasses import replace
+from uuid import UUID, uuid4
 
 import pytest
 
@@ -10,6 +11,9 @@ from supportops_api.application.response_suggestions import (
 from supportops_api.domain.documents import ProductArea
 from supportops_api.domain.tickets import Ticket
 from supportops_api.infrastructure.suggestions import BasicTicketKnowledgeRetriever
+from supportops_api.infrastructure.suggestions.heuristic_knowledge_reranker import (
+    HeuristicKnowledgeReranker,
+)
 
 
 class InMemoryKnowledgeSourceRepository:
@@ -57,6 +61,36 @@ def create_ticket() -> Ticket:
         description="Customer reports a duplicate invoice charge and asks for refund guidance.",
         product_area=ProductArea.BILLING,
     )
+
+
+@pytest.mark.asyncio
+async def test_vector_reranking_respects_similarity_cutoff_and_source_limit() -> None:
+    generic = RetrievedKnowledgeSource(
+        document_id=uuid4(),
+        document_name="refund-policy.md",
+        document_type="internal_policy",
+        chunk_id=uuid4(),
+        chunk_index=0,
+        content="Review refund requests.",
+        relevance_score=0.55,
+    )
+    specific = replace(
+        generic,
+        chunk_id=uuid4(),
+        content="Review duplicate invoice charges for enterprise customers.",
+        relevance_score=0.51,
+    )
+    below_cutoff = replace(specific, chunk_id=uuid4(), relevance_score=0.49)
+    repository = InMemoryKnowledgeSourceRepository([], [generic, specific, below_cutoff])
+    retriever = BasicTicketKnowledgeRetriever(
+        repository,
+        FakeEmbeddingGenerator(),
+        reranker=HeuristicKnowledgeReranker(),
+        min_relevance_score=0.5,
+    )
+
+    assert await retriever.retrieve(create_ticket(), limit=1) == [specific]
+    assert await retriever.retrieve(create_ticket(), limit=3) == [specific, generic]
 
 
 def create_candidate(

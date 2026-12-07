@@ -5,6 +5,7 @@ import re
 from supportops_api.application.documents import EmbeddingGenerator
 from supportops_api.application.response_suggestions import (
     KnowledgeChunkCandidate,
+    KnowledgeReranker,
     KnowledgeSourceRepository,
     RetrievedKnowledgeSource,
     TicketKnowledgeRetriever,
@@ -18,6 +19,7 @@ class BasicTicketKnowledgeRetriever(TicketKnowledgeRetriever):
         repository: KnowledgeSourceRepository,
         embedding_generator: EmbeddingGenerator | None = None,
         *,
+        reranker: KnowledgeReranker | None = None,
         candidate_limit: int = 50,
         min_relevance_score: float = 0.45,
     ) -> None:
@@ -26,6 +28,7 @@ class BasicTicketKnowledgeRetriever(TicketKnowledgeRetriever):
 
         self._repository = repository
         self._embedding_generator = embedding_generator
+        self._reranker = reranker
         self._candidate_limit = candidate_limit
         self._min_relevance_score = min_relevance_score
 
@@ -36,11 +39,13 @@ class BasicTicketKnowledgeRetriever(TicketKnowledgeRetriever):
                 embedding=embedding.values,
                 limit=max(limit, self._candidate_limit),
             )
-            return _filter_relevant_sources(
+            eligible_sources = _filter_relevant_sources(
                 sources,
                 min_relevance_score=self._min_relevance_score,
-                limit=limit,
             )
+            if self._reranker is not None and eligible_sources:
+                eligible_sources = await self._reranker.rerank(ticket, eligible_sources)
+            return eligible_sources[:limit]
 
         candidates = await self._repository.list_indexed_chunks(limit=self._candidate_limit)
         ranked_sources = [
@@ -62,17 +67,15 @@ class BasicTicketKnowledgeRetriever(TicketKnowledgeRetriever):
         return _filter_relevant_sources(
             ranked_sources,
             min_relevance_score=self._min_relevance_score,
-            limit=limit,
-        )
+        )[:limit]
 
 
 def _filter_relevant_sources(
     sources: list[RetrievedKnowledgeSource],
     *,
     min_relevance_score: float,
-    limit: int,
 ) -> list[RetrievedKnowledgeSource]:
-    return [source for source in sources if source.relevance_score >= min_relevance_score][:limit]
+    return [source for source in sources if source.relevance_score >= min_relevance_score]
 
 
 def _ticket_to_embedding_text(ticket: Ticket) -> str:

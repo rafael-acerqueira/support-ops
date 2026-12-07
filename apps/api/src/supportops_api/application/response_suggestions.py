@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol
 from uuid import UUID
@@ -89,6 +90,14 @@ class KnowledgeSourceRepository(Protocol):
 class TicketKnowledgeRetriever(Protocol):
     async def retrieve(self, ticket: Ticket, *, limit: int = 3) -> list[RetrievedKnowledgeSource]:
         pass
+
+
+class KnowledgeReranker(Protocol):
+    async def rerank(
+        self, ticket: Ticket, candidates: Sequence[RetrievedKnowledgeSource]
+    ) -> list[RetrievedKnowledgeSource]:
+        """Return all candidates ordered by relevance, preserving their original scores."""
+        ...
 
 
 def confidence_level_for_score(score: float | None) -> SuggestedResponseConfidenceLevel:

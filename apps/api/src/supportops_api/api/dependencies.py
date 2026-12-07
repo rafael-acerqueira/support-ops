@@ -36,6 +36,9 @@ from supportops_api.infrastructure.suggestions import (
     BasicTicketKnowledgeRetriever,
     get_response_suggestion_generator_from_env,
 )
+from supportops_api.infrastructure.suggestions.heuristic_knowledge_reranker import (
+    HeuristicKnowledgeReranker,
+)
 
 
 def get_document_repository(
@@ -92,9 +95,14 @@ def get_ticket_knowledge_retriever(
     repository: KnowledgeSourceRepository = Depends(get_knowledge_source_repository),
     embedding_generator: EmbeddingGenerator = Depends(get_embedding_generator),
 ) -> TicketKnowledgeRetriever:
+    reranking_enabled = os.getenv("KNOWLEDGE_RERANKING_ENABLED", "true").strip().lower()
+    if reranking_enabled not in {"true", "false"}:
+        raise ValueError("KNOWLEDGE_RERANKING_ENABLED must be true or false")
+
     return BasicTicketKnowledgeRetriever(
         repository,
         embedding_generator,
+        reranker=HeuristicKnowledgeReranker() if reranking_enabled == "true" else None,
         min_relevance_score=_get_float_env("KNOWLEDGE_MIN_RELEVANCE_SCORE", 0.45),
     )
 
