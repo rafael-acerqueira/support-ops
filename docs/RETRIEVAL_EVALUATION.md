@@ -32,10 +32,32 @@ customer, and Normal priority. Reuse those tickets in both runs.
 
 | ID | Vector only | With reranking |
 | --- | --- | --- |
-| RET-01 | | |
-| RET-02 | | |
-| RET-03 | | |
-| RET-04 | | |
-| RET-05 | | |
-| RET-06 | | |
-| RET-07 | | |
+| RET-01 | First: Pro Refund Deadline v1 (68%) | First (same order) |
+| RET-02 | First: Refund Policy v2 (62%) | First (same order) |
+| RET-03 | Missing (no sources) | Missing (no sources) |
+| RET-04 | First: Account Policy v2 (58%) | First (same order) |
+| RET-05 | First: Enterprise SLA v1 (56%) | First (same order) |
+| RET-06 | Security Escalation Policy v1 ranked third (52%); passage unverified | Same order; passage unverified |
+| RET-07 | Empty | Empty |
+
+Both modes produced the same source order across all seven tickets, with four
+confirmed first-place matches across RET-01 through RET-06.
+
+### RET-03 Cutoff Diagnostic
+
+Run RET-03 again with reranking disabled and a temporary similarity cutoff of
+0.25. Record the position and displayed match score if Refund Policy v2
+returns the passage requesting the invoice ID, billing period, and affected
+account email. Otherwise, record that the expected passage is still absent.
+Keep this result separate from the comparison above and restore the original
+cutoff afterward.
+
+With reranking disabled and the cutoff set to 0.25, RET-03 returned:
+
+1. Refund Policy v2 (45%)
+2. Pro Refund Deadline v1 (36%)
+3. General Refund Guidance v1 (35%)
+
+Result: **First** at the 0.25 cutoff. The full chunk from Refund Policy v2
+asks for the invoice ID, billing period, and affected account email.
+RET-03 remains **Missing** in both runs of the main comparison.
