@@ -1945,10 +1945,13 @@ requires-dist = [
     { name = "python-json-logger", specifier = ">=2.0.0" },
     { name = "python-multipart", specifier = ">=0.0.6" },
     { name = "redis", specifier = ">=5.0.0" },
+    { name = "sentence-transformers", marker = "extra == 'cross-encoder'", specifier = ">=6.3.0" },
     { name = "sqlalchemy", specifier = ">=2.0" },
+    { name = "torch", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'cross-encoder'", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torch", marker = "(platform_machine != 'x86_64' and extra == 'cross-encoder') or (sys_platform != 'linux' and extra == 'cross-encoder')" },
     { name = "uvicorn", specifier = ">=0.24.0" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["dev", "cross-encoder"]
 
 [[package]]
 name = "supportops-workers"

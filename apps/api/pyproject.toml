@@ -43,6 +43,18 @@ dev = [
     "mypy>=1.7.0",
     "pylint>=3.0.0",
 ]
+cross-encoder = [
+    "torch",
+    "sentence-transformers>=6.3.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.black]
 line-length = 100

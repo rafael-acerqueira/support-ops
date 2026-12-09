@@ -61,3 +61,50 @@ With reranking disabled and the cutoff set to 0.25, RET-03 returned:
 Result: **First** at the 0.25 cutoff. The full chunk from Refund Policy v2
 asks for the invoice ID, billing period, and affected account email.
 RET-03 remains **Missing** in both runs of the main comparison.
+
+## Cross-Encoder Experiment
+
+Model: `cross-encoder/ms-marco-MiniLM-L6-v2`.
+
+The ticket initially used for the security comparison had the subject
+`First response target` and asked about the Enterprise first-response SLA.
+Treat the observations below as an SLA run. RET-08 is the verified security case.
+
+| SLA run mode          | Sources in order (vector match)                                                       | Draft                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `none`                | Enterprise SLA v1 (59%), Account Policy v2 (54%), Security Escalation Policy v1 (52%) | Cites the four-business-hour SLA. Omits Security escalation and Critical priority.     |
+| `cross_encoder`       | Enterprise SLA v1 (59%), Support Escalation Policy v1 (50%), Account Policy v2 (54%)  | Cites the SLA and mentions Security escalation conditionally. Omits Critical priority. |
+| `cross_encoder` (BGE) | Enterprise SLA, Account Policy, Support Escalation Policy                             | Cites the four-business-hour SLA.                                                      |
+
+Enterprise SLA ranked first in all three runs and supplied the expected deadline.
+
+| ID     | Cross-encoder sources in order (vector match)                                 |
+| ------ | ----------------------------------------------------------------------------- |
+| RET-01 | Pro Refund Deadline (68%), General Refund Guidance (65%), Refund Policy (60%) |
+| RET-02 | Refund Policy (62%), Pro Refund Deadline (52%)                                |
+| RET-03 | No sources                                                                    |
+| RET-04 | Account Policy                                                                |
+| RET-05 | Enterprise SLA                                                                |
+| RET-07 | No sources                                                                    |
+
+The reported source order matched the vector-only run in these six cases.
+
+### Verified Security Case (RET-08)
+
+RET-08 uses the Enterprise credential exposure scenario defined for RET-06.
+Vector-only retrieval, MiniLM, and BGE (`BAAI/bge-reranker-base`) all ranked
+Security Escalation Policy first and Account Policy second. BGE displayed
+vector matches of 60% and 52%, respectively. Both models preserved the
+vector-only order. The MiniLM draft recommended Security escalation and asked
+for investigation details. It did not explicitly state Critical priority.
+
+### Decision
+
+Use vector ordering (`KNOWLEDGE_RERANKING_MODE=none`) by default. With a
+similarity cutoff of 0.50, MiniLM and BGE preserved the vector order for
+RET-01, RET-02, and RET-08. RET-04 and RET-05 had one eligible candidate each,
+and RET-07 had none. Revisit reranking when an applicable passage clears the
+cutoff but ranks outside the top three in a representative ticket.
+
+Evaluate the similarity cutoff separately. In RET-03, the expected passage
+scored 45%, so reranking could not consider it at the baseline cutoff.
