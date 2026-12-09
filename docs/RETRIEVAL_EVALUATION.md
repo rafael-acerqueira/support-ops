@@ -70,22 +70,22 @@ The ticket initially used for the security comparison had the subject
 `First response target` and asked about the Enterprise first-response SLA.
 Treat the observations below as an SLA run. RET-08 is the verified security case.
 
-| SLA run mode | Sources in order (vector match) | Draft |
-| --- | --- | --- |
-| `none` | Enterprise SLA v1 (59%), Account Policy v2 (54%), Security Escalation Policy v1 (52%) | Cites the four-business-hour SLA. Omits Security escalation and Critical priority. |
-| `cross_encoder` | Enterprise SLA v1 (59%), Support Escalation Policy v1 (50%), Account Policy v2 (54%) | Cites the SLA and mentions Security escalation conditionally. Omits Critical priority. |
-| `cross_encoder` (BGE) | Enterprise SLA, Account Policy, Support Escalation Policy | Cites the four-business-hour SLA. |
+| SLA run mode          | Sources in order (vector match)                                                       | Draft                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `none`                | Enterprise SLA v1 (59%), Account Policy v2 (54%), Security Escalation Policy v1 (52%) | Cites the four-business-hour SLA. Omits Security escalation and Critical priority.     |
+| `cross_encoder`       | Enterprise SLA v1 (59%), Support Escalation Policy v1 (50%), Account Policy v2 (54%)  | Cites the SLA and mentions Security escalation conditionally. Omits Critical priority. |
+| `cross_encoder` (BGE) | Enterprise SLA, Account Policy, Support Escalation Policy                             | Cites the four-business-hour SLA.                                                      |
 
 Enterprise SLA ranked first in all three runs and supplied the expected deadline.
 
-| ID | Cross-encoder sources in order (vector match) |
-| --- | --- |
+| ID     | Cross-encoder sources in order (vector match)                                 |
+| ------ | ----------------------------------------------------------------------------- |
 | RET-01 | Pro Refund Deadline (68%), General Refund Guidance (65%), Refund Policy (60%) |
-| RET-02 | Refund Policy (62%), Pro Refund Deadline (52%) |
-| RET-03 | No sources |
-| RET-04 | Account Policy |
-| RET-05 | Enterprise SLA |
-| RET-07 | No sources |
+| RET-02 | Refund Policy (62%), Pro Refund Deadline (52%)                                |
+| RET-03 | No sources                                                                    |
+| RET-04 | Account Policy                                                                |
+| RET-05 | Enterprise SLA                                                                |
+| RET-07 | No sources                                                                    |
 
 The reported source order matched the vector-only run in these six cases.
 
