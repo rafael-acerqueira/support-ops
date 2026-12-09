@@ -61,3 +61,31 @@ With reranking disabled and the cutoff set to 0.25, RET-03 returned:
 Result: **First** at the 0.25 cutoff. The full chunk from Refund Policy v2
 asks for the invoice ID, billing period, and affected account email.
 RET-03 remains **Missing** in both runs of the main comparison.
+
+## Cross-Encoder Experiment
+
+Model: `cross-encoder/ms-marco-MiniLM-L6-v2`.
+
+| RET-06 mode | Sources in order (vector match) | Draft |
+| --- | --- | --- |
+| `none` | Enterprise SLA v1 (59%), Account Policy v2 (54%), Security Escalation Policy v1 (52%) | Cites the four-business-hour SLA. Omits Security escalation and Critical priority. |
+| `cross_encoder` | Enterprise SLA v1 (59%), Support Escalation Policy v1 (50%), Account Policy v2 (54%) | Cites the SLA and mentions Security escalation conditionally. Omits Critical priority. |
+
+With the cross-encoder, the expected policy fell outside the three displayed
+sources. The returned chunks support Security escalation, but do not specify
+Critical priority for this incident. One draft per mode is insufficient to
+attribute the difference in wording to reranking.
+
+| ID | Cross-encoder sources in order (vector match) |
+| --- | --- |
+| RET-01 | Pro Refund Deadline (68%), General Refund Guidance (65%), Refund Policy (60%) |
+| RET-02 | Refund Policy (62%), Pro Refund Deadline (52%) |
+| RET-03 | No sources |
+| RET-04 | Account Policy |
+| RET-05 | Enterprise SLA |
+| RET-07 | No sources |
+
+The reported source order matched the vector-only run in these six cases.
+RET-06 was the only case with a visible change in the source list, and the
+expected security policy dropped out of the top three. This run showed no
+improvement in the observed source rankings.
