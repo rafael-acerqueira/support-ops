@@ -39,6 +39,7 @@ from supportops_api.infrastructure.suggestions import (
     get_response_suggestion_generator_from_env,
 )
 from supportops_api.infrastructure.suggestions.cross_encoder_knowledge_reranker import (
+    DEFAULT_CROSS_ENCODER_MODEL,
     create_cross_encoder_reranker,
 )
 from supportops_api.infrastructure.suggestions.heuristic_knowledge_reranker import (
@@ -107,22 +108,25 @@ def get_ticket_knowledge_retriever(
             raise ValueError("KNOWLEDGE_RERANKING_ENABLED must be true or false")
         mode = "heuristic" if enabled == "true" else "none"
 
+    model_name = os.getenv("KNOWLEDGE_CROSS_ENCODER_MODEL", "").strip()
     return BasicTicketKnowledgeRetriever(
         repository,
         embedding_generator,
-        reranker=_get_knowledge_reranker(mode.strip().lower()),
+        reranker=_get_knowledge_reranker(
+            mode.strip().lower(), model_name or DEFAULT_CROSS_ENCODER_MODEL
+        ),
         min_relevance_score=_get_float_env("KNOWLEDGE_MIN_RELEVANCE_SCORE", 0.45),
     )
 
 
 @lru_cache(maxsize=3)
-def _get_knowledge_reranker(mode: str) -> KnowledgeReranker | None:
+def _get_knowledge_reranker(mode: str, model_name: str) -> KnowledgeReranker | None:
     if mode == "none":
         return None
     if mode == "heuristic":
         return HeuristicKnowledgeReranker()
     if mode == "cross_encoder":
-        return create_cross_encoder_reranker()
+        return create_cross_encoder_reranker(model_name)
     raise ValueError("KNOWLEDGE_RERANKING_MODE must be none, heuristic, or cross_encoder")
 
 
