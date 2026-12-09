@@ -27,3 +27,19 @@ class CrossEncoderKnowledgeReranker(KnowledgeReranker):
             zip(scores, candidates, strict=True), key=lambda item: item[0], reverse=True
         )
         return [source for _, source in scored_sources]
+
+
+def create_cross_encoder_reranker(
+    model_name: str = DEFAULT_CROSS_ENCODER_MODEL,
+) -> CrossEncoderKnowledgeReranker:
+    try:
+        from sentence_transformers import CrossEncoder
+    except ModuleNotFoundError as error:
+        if error.name != "sentence_transformers":
+            raise
+        raise RuntimeError(
+            "Cross-encoder reranking requires sentence-transformers."
+        ) from error
+
+    model = CrossEncoder(model_name, device="cpu")
+    return CrossEncoderKnowledgeReranker(model.predict)
