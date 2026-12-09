@@ -66,15 +66,17 @@ RET-03 remains **Missing** in both runs of the main comparison.
 
 Model: `cross-encoder/ms-marco-MiniLM-L6-v2`.
 
-| RET-06 mode | Sources in order (vector match) | Draft |
+The ticket initially used for the security comparison had the subject
+`First response target` and asked about the Enterprise first-response SLA.
+Treat the observations below as an SLA run. RET-08 is the verified security case.
+
+| SLA run mode | Sources in order (vector match) | Draft |
 | --- | --- | --- |
 | `none` | Enterprise SLA v1 (59%), Account Policy v2 (54%), Security Escalation Policy v1 (52%) | Cites the four-business-hour SLA. Omits Security escalation and Critical priority. |
 | `cross_encoder` | Enterprise SLA v1 (59%), Support Escalation Policy v1 (50%), Account Policy v2 (54%) | Cites the SLA and mentions Security escalation conditionally. Omits Critical priority. |
+| `cross_encoder` (BGE) | Enterprise SLA, Account Policy, Support Escalation Policy | Cites the four-business-hour SLA. |
 
-With the cross-encoder, the expected policy fell outside the three displayed
-sources. The returned chunks support Security escalation, but do not specify
-Critical priority for this incident. One draft per mode is insufficient to
-attribute the difference in wording to reranking.
+Enterprise SLA ranked first in all three runs and supplied the expected deadline.
 
 | ID | Cross-encoder sources in order (vector match) |
 | --- | --- |
@@ -86,6 +88,11 @@ attribute the difference in wording to reranking.
 | RET-07 | No sources |
 
 The reported source order matched the vector-only run in these six cases.
-RET-06 was the only case with a visible change in the source list, and the
-expected security policy dropped out of the top three. This run showed no
-improvement in the observed source rankings.
+
+### Verified Security Case (RET-08)
+
+RET-08 uses the Enterprise credential exposure scenario defined for RET-06.
+Vector-only retrieval, MiniLM, and BGE (`BAAI/bge-reranker-base`) all ranked
+Security Escalation Policy first and Account Policy second. BGE displayed
+vector matches of 60% and 52%, respectively. Both models preserved the
+vector-only order. Draft content for RET-08 has yet to be evaluated.
