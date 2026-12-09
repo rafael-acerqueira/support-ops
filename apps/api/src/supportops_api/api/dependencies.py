@@ -103,7 +103,7 @@ def get_ticket_knowledge_retriever(
 ) -> TicketKnowledgeRetriever:
     mode = os.getenv("KNOWLEDGE_RERANKING_MODE")
     if mode is None:
-        enabled = os.getenv("KNOWLEDGE_RERANKING_ENABLED", "true").strip().lower()
+        enabled = os.getenv("KNOWLEDGE_RERANKING_ENABLED", "false").strip().lower()
         if enabled not in {"true", "false"}:
             raise ValueError("KNOWLEDGE_RERANKING_ENABLED must be true or false")
         mode = "heuristic" if enabled == "true" else "none"

@@ -95,4 +95,16 @@ RET-08 uses the Enterprise credential exposure scenario defined for RET-06.
 Vector-only retrieval, MiniLM, and BGE (`BAAI/bge-reranker-base`) all ranked
 Security Escalation Policy first and Account Policy second. BGE displayed
 vector matches of 60% and 52%, respectively. Both models preserved the
-vector-only order. Draft content for RET-08 has yet to be evaluated.
+vector-only order. The MiniLM draft recommended Security escalation and asked
+for investigation details. It did not explicitly state Critical priority.
+
+### Decision
+
+Use vector ordering (`KNOWLEDGE_RERANKING_MODE=none`) by default. With a
+similarity cutoff of 0.50, MiniLM and BGE preserved the vector order for
+RET-01, RET-02, and RET-08. RET-04 and RET-05 had one eligible candidate each,
+and RET-07 had none. Revisit reranking when an applicable passage clears the
+cutoff but ranks outside the top three in a representative ticket.
+
+Evaluate the similarity cutoff separately. In RET-03, the expected passage
+scored 45%, so reranking could not consider it at the baseline cutoff.
