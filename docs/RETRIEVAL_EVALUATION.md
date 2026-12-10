@@ -135,14 +135,14 @@ priority, and keep the same active document versions and embedding model in
 both vector-only runs (0.50 and 0.45). Check the full cited chunk when the
 preview is truncated.
 
-| ID | Plan | Area | Subject and description | Expected retrieval | Expected draft behavior |
-| --- | --- | --- | --- | --- | --- |
-| RET-09 | Pro | Billing | **Two card entries.** The same subscription payment shows up twice on my card statement. What do you need to look into it? | Refund Policy v2, duplicate-charge intake instructions. | Request the invoice ID, billing period, and account email for Billing Ops review. Avoid promising a refund. |
-| RET-10 | Enterprise | Billing | **Refund approval path.** Who needs to review our subscription refund request? | Refund Policy v2, Enterprise refund review rule. | Identify both the Customer Success Manager and Billing Ops. Avoid assigning the Pro refund window. |
-| RET-11 | Enterprise | Security | **Unrecognized admin activity.** Our admin account shows actions nobody on our team recognizes. What should we send for investigation? | Security Escalation Policy, evidence collection for suspected compromise. | Route to Security, request affected emails, timestamps and available evidence, and avoid confirming a breach. |
-| RET-12 | Enterprise | Security | **SSO setup failure.** Multiple employees are locked out after we changed the identity provider. Which details should we send? | Account Access and Recovery Policy, authentication troubleshooting intake. | Ask for affected account emails, approximate timestamps, error messages, and available screenshots or logs. |
-| RET-13 | Pro | Billing | **Refund arrival time.** A refund was approved. How many business days will it take to appear on my card? | No passage specifying settlement time in the evaluation corpus. Flag any returned refund-window passage as related but insufficient. | Avoid giving a deadline without a source and offer to verify the timing. |
-| RET-14 | Enterprise | Support | **Weekend SLA clock.** Does Saturday count toward the four business hours in our Enterprise SLA? | Enterprise SLA may be retrieved, but the evaluation passage does not define how weekends are counted. | State the published target if useful and offer to confirm the business-hours calendar. Avoid asserting a weekend rule. |
+| ID     | Plan       | Area     | Subject and description                                                                                                                | Expected retrieval                                                                                                                   | Expected draft behavior                                                                                                |
+| ------ | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| RET-09 | Pro        | Billing  | **Two card entries.** The same subscription payment shows up twice on my card statement. What do you need to look into it?             | Refund Policy v2, duplicate-charge intake instructions.                                                                              | Request the invoice ID, billing period, and account email for Billing Ops review. Avoid promising a refund.            |
+| RET-10 | Enterprise | Billing  | **Refund approval path.** Who needs to review our subscription refund request?                                                         | Refund Policy v2, Enterprise refund review rule.                                                                                     | Identify both the Customer Success Manager and Billing Ops. Avoid assigning the Pro refund window.                     |
+| RET-11 | Enterprise | Security | **Unrecognized admin activity.** Our admin account shows actions nobody on our team recognizes. What should we send for investigation? | Security Escalation Policy, evidence collection for suspected compromise.                                                            | Route to Security, request affected emails, timestamps and available evidence, and avoid confirming a breach.          |
+| RET-12 | Enterprise | Security | **SSO setup failure.** Multiple employees are locked out after we changed the identity provider. Which details should we send?         | Account Access and Recovery Policy, authentication troubleshooting intake.                                                           | Ask for affected account emails, approximate timestamps, error messages, and available screenshots or logs.            |
+| RET-13 | Pro        | Billing  | **Refund arrival time.** A refund was approved. How many business days will it take to appear on my card?                              | No passage specifying settlement time in the evaluation corpus. Flag any returned refund-window passage as related but insufficient. | Avoid giving a deadline without a source and offer to verify the timing.                                               |
+| RET-14 | Enterprise | Support  | **Weekend SLA clock.** Does Saturday count toward the four business hours in our Enterprise SLA?                                       | Enterprise SLA may be retrieved, but the evaluation passage does not define how weekends are counted.                                | State the published target if useful and offer to confirm the business-hours calendar. Avoid asserting a weekend rule. |
 
 For RET-09 through RET-12, record the expected passage as **First**, **Lower**,
 or **Missing**. For RET-13 and RET-14, record whether retrieval was empty or
@@ -152,14 +152,14 @@ separately from source ordering.
 
 ### Expansion Retrieval Results
 
-| ID | Vector ordering at 0.50 | Change at 0.45 |
-| --- | --- | --- |
-| RET-09 | No sources | No change |
-| RET-10 | General Refund Guidance (62%), Refund Policy v2 (59%), Pro Refund Deadline (57%) | No change |
-| RET-11 | Security Escalation Policy (60%), Account Policy (58%) | No change |
-| RET-12 | Account Policy (57%) | Security Escalation Policy and Enterprise SLA added (48% each) |
-| RET-13 | Refund Policy v2 (53%), Pro Refund Deadline (50%) | No change |
-| RET-14 | Enterprise SLA (56%) | No change |
+| ID     | Vector ordering at 0.50                                                          | Change at 0.45                                                 |
+| ------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| RET-09 | No sources                                                                       | No change                                                      |
+| RET-10 | General Refund Guidance (62%), Refund Policy v2 (59%), Pro Refund Deadline (57%) | No change                                                      |
+| RET-11 | Security Escalation Policy (60%), Account Policy (58%)                           | No change                                                      |
+| RET-12 | Account Policy (57%)                                                             | Security Escalation Policy and Enterprise SLA added (48% each) |
+| RET-13 | Refund Policy v2 (53%), Pro Refund Deadline (50%)                                | No change                                                      |
+| RET-14 | Enterprise SLA (56%)                                                             | No change                                                      |
 
 The expected policy for RET-10 was second at both cutoffs. RET-09 also
 returned no sources at 0.40. The source lists for RET-13 and RET-14 should
@@ -167,10 +167,10 @@ be checked for answer coverage before final grading.
 
 ### Draft Checks at 0.45
 
-| ID | Observed draft | Assessment against the expected passage |
-| --- | --- | --- |
+| ID     | Observed draft                                                                      | Assessment against the expected passage                                                                                                                               |
+| ------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | RET-13 | Says the refund typically appears in a few business days and timing varies by bank. | Unsupported. Both cited chunks were checked in full. They cover refund request deadlines and review, with no settlement estimate or mention of bank processing times. |
-| RET-14 | Says the first-response target is four business hours and Saturday does not count. | The SLA passage supports the four-hour target. It does not define the weekend calendar, so the Saturday claim is unsupported by that passage. |
+| RET-14 | Says the first-response target is four business hours and Saturday does not count.  | The SLA passage supports the four-hour target. It does not define the weekend calendar, so the Saturday claim is unsupported by that passage.                         |
 
 One draft was reviewed per ticket. Draft checks for RET-09 through RET-12
 are pending.
