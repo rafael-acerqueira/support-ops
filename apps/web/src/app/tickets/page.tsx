@@ -118,7 +118,7 @@ const statusIcons = {
 
 const statusOptions = Object.entries(statusLabels) as Array<[TicketStatus, string]>;
 const priorityOptions = Object.entries(priorityLabels) as Array<[TicketPriority, string]>;
-const lowConfidenceThreshold = 0.5;
+const lowConfidenceThreshold = 0.45;
 const productAreaOptions: Array<{ value: ProductArea; label: string }> = [
   { value: 'billing', label: 'Billing' },
   { value: 'security', label: 'Security' },
