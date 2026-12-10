@@ -108,3 +108,22 @@ cutoff but ranks outside the top three in a representative ticket.
 
 Evaluate the similarity cutoff separately. In RET-03, the expected passage
 scored 45%, so reranking could not consider it at the baseline cutoff.
+
+### Similarity Cutoff Follow-up
+
+With vector ordering, a cutoff of 0.45 recovered Refund Policy v2 for
+RET-03, which returned no sources at 0.50. It preserved the existing
+first-ranked sources in the other evaluated tickets. RET-07 returned no
+sources at 0.50, 0.45, or 0.40. Lowering the cutoff to 0.40 surfaced
+additional candidates without recovering another expected passage.
+
+Manual draft checks at 0.45:
+
+- RET-03 requested the invoice ID, billing period, and account email for
+  review with Billing Ops. The draft made no refund promise.
+- RET-05 stated the four-business-hour first-response target. It stayed
+  focused on the SLA despite receiving Account Policy and Support Escalation
+  Policy as additional sources.
+
+These checks support using 0.45 for this local corpus. Draft behavior was
+observed once per ticket at this cutoff.

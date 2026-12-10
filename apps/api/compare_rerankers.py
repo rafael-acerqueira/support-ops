@@ -16,20 +16,39 @@ from supportops_api.infrastructure.suggestions.cross_encoder_knowledge_reranker 
 )
 
 
-async def compare(ticket_id: str) -> None:
+CUTOFFS = (0.50, 0.45, 0.40)
+
+
+async def compare(ticket_id: str, *, compare_cutoffs: bool = False) -> None:
     async with AsyncSessionFactory() as session:
         tickets = await PostgresTicketRepository(session).list_all()
         ticket = next((item for item in tickets if item.external_id == ticket_id), None)
         if ticket is None:
             raise SystemExit(f"Ticket not found: {ticket_id}")
 
-        cutoff = float(os.getenv("KNOWLEDGE_MIN_RELEVANCE_SCORE", "0.45"))
+        cutoff = (
+            min(CUTOFFS)
+            if compare_cutoffs
+            else float(os.getenv("KNOWLEDGE_MIN_RELEVANCE_SCORE", "0.45"))
+        )
         retriever = BasicTicketKnowledgeRetriever(
             PostgresDocumentChunkRepository(session),
             get_embedding_generator_from_env(),
             min_relevance_score=cutoff,
         )
         candidates = await retriever.retrieve(ticket, limit=50)
+
+    if compare_cutoffs:
+        print(f"{ticket.external_id}: {ticket.subject}")
+        for threshold in CUTOFFS:
+            eligible = [source for source in candidates if source.relevance_score >= threshold]
+            print(f"Cutoff {threshold:.2f}: {len(eligible)} eligible")
+            for position, source in enumerate(eligible[:3], 1):
+                print(
+                    f"  {position}. {source.document_name} / {source.document_version or '-'} "
+                    f"chunk {source.chunk_index + 1} ({source.relevance_score:.0%})"
+                )
+        return
 
     print(f"{ticket.external_id}: {ticket.subject} | cutoff={cutoff} | {len(candidates)} candidates")
     if not candidates:
@@ -60,9 +79,9 @@ async def compare(ticket_id: str) -> None:
         )
 
 
-async def main(ticket_id: str) -> None:
+async def main(ticket_id: str, *, compare_cutoffs: bool) -> None:
     try:
-        await compare(ticket_id)
+        await compare(ticket_id, compare_cutoffs=compare_cutoffs)
     finally:
         await engine.dispose()
 
@@ -70,4 +89,8 @@ async def main(ticket_id: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Compare rerankers on the same retrieved chunks.")
     parser.add_argument("ticket_id", help="External ticket ID, e.g. RET-08")
-    asyncio.run(main(parser.parse_args().ticket_id))
+    parser.add_argument(
+        "--compare-cutoffs", action="store_true", help="Compare vector cutoffs 0.50, 0.45, and 0.40."
+    )
+    args = parser.parse_args()
+    asyncio.run(main(args.ticket_id, compare_cutoffs=args.compare_cutoffs))
