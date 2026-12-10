@@ -104,7 +104,8 @@ async def test_openai_response_suggestion_generator_returns_suggestion() -> None
     input_text = str(responses.requests[0]["input"])
     assert "# Hard constraints" in instructions
     assert "Do not invent policies" in instructions
-    assert "Internal review note" in instructions
+    assert "offer a specific verification step in the customer reply" in instructions
+    assert "I can check your refund status and confirm the expected timing." in instructions
     assert "# Ticket" in input_text
     assert "Billing export failed" in input_text
     assert "# Retrieved internal knowledge sources" in input_text
