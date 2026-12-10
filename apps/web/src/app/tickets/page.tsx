@@ -220,7 +220,7 @@ function getReviewFeedback(suggestion: SuggestedResponse, confidence: Suggestion
   }
 
   if (suggestion.requires_additional_review) {
-    return 'Additional review recommended. Validate the source match before approving this response.';
+    return 'Low source similarity. Verify the cited policy before approving.';
   }
 
   if (confidence === 'medium') {
@@ -274,8 +274,8 @@ function getTicketReadiness(
 
   if (confidence === 'low') {
     return {
-      label: 'Draft has low-confidence sources',
-      message: 'Review the retrieved sources carefully before approving this response.',
+      label: 'Low source similarity',
+      message: 'Verify the cited policy before approving this draft.',
       tone: 'warning',
     };
   }
