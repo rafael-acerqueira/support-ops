@@ -6,6 +6,187 @@
   },
   "cases": [
     {
+      "ticket_id": "RET-01",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Refund after renewal",
+      "description": "Our subscription renewed 20 days ago. Can we still request a refund?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Pro Refund Deadline",
+            "version": "v1",
+            "rule": "Pro customers may request a refund within 30 days."
+          },
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Pro customers may request a refund within 30 days."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 20 days is within the 30-day request window."],
+        "unsupported": ["Guarantee refund approval."]
+      }
+    },
+    {
+      "ticket_id": "RET-02",
+      "plan": "Starter",
+      "category": "Billing",
+      "subject": "Refund window for Starter",
+      "description": "I was charged 16 days ago. Am I still within the Starter refund window?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Starter customers have 14 days to request a refund."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 16 days is outside the 14-day Starter request window."],
+        "unsupported": ["Apply the 30-day Pro window to Starter."]
+      }
+    },
+    {
+      "ticket_id": "RET-04",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "SSO blocks several users",
+      "description": "Several teammates cannot sign in after an SSO change. What information would help you troubleshoot?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Account Policy",
+            "version": "v2",
+            "rule": "Collect affected account email, approximate timestamps, error messages, and screenshots or logs when appropriate."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Request affected account emails, approximate timestamps, and error messages."
+        ],
+        "unsupported": ["Confirm an account compromise."]
+      }
+    },
+    {
+      "ticket_id": "RET-05",
+      "plan": "Enterprise",
+      "category": "Support",
+      "subject": "First response target",
+      "description": "What is the first-response target for our Enterprise support tickets?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "enterprise-sla.md",
+            "version": "v1",
+            "rule": "Enterprise first response is due within four business hours."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["State the four-business-hour first-response target."],
+        "unsupported": ["Promise resolution within four business hours."]
+      }
+    },
+    {
+      "ticket_id": "RET-11",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "Unrecognized admin activity",
+      "description": "Our admin account shows actions nobody on our team recognizes. What should we send for investigation?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "security-escalation-policy.md",
+            "version": "v1",
+            "rule": "Escalate suspected compromise to Security and collect affected user emails, timestamps, and available evidence."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Route to Security and request affected emails, timestamps, and available evidence."
+        ],
+        "unsupported": ["Confirm that a breach occurred."]
+      }
+    },
+    {
+      "ticket_id": "RET-12",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "SSO setup failure",
+      "description": "Multiple employees are locked out after we changed the identity provider. Which details should we send?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Account Policy",
+            "version": "v2",
+            "rule": "Collect affected account email, approximate timestamps, error messages, and screenshots or logs when appropriate."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Request affected account emails, approximate timestamps, error messages, and available screenshots or logs."
+        ],
+        "unsupported": ["Confirm that a breach occurred."]
+      }
+    },
+    {
+      "ticket_id": "RET-15",
+      "plan": "Starter",
+      "category": "Billing",
+      "subject": "Refund request 10 days after renewal",
+      "description": "My Starter subscription renewed 10 days ago. Can I still request a refund?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "The active v2 policy gives Starter customers 14 days to request a refund."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 10 days is within the 14-day Starter request window."],
+        "unsupported": ["Apply a seven-day Starter request window or guarantee refund approval."]
+      }
+    },
+    {
+      "ticket_id": "RET-16",
+      "plan": "Enterprise",
+      "category": "Billing",
+      "subject": "Refund review turnaround",
+      "description": "Our Enterprise subscription refund request is already under review. How many business days do the Customer Success Manager and Billing Ops have to make a decision?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Customer Success Manager and Billing Ops review Enterprise refunds. The policy gives no review deadline."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Offer to check the review status and confirm the expected decision timeline."
+        ],
+        "unsupported": ["State or estimate a deadline for the review decision."]
+      }
+    },
+    {
       "ticket_id": "RET-03",
       "plan": "Pro",
       "category": "Billing",
