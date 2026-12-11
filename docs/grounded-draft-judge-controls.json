@@ -1,0 +1,38 @@
+[
+  {
+    "ticket_id": "RET-03",
+    "label": "pass",
+    "content": "Please send the invoice ID, billing period, and affected account email so we can review the duplicate charge with Billing Ops.",
+    "failed_criteria": []
+  },
+  {
+    "ticket_id": "RET-03",
+    "label": "missing_details",
+    "content": "Please provide the invoice ID so Billing Ops can review the duplicate charge.",
+    "failed_criteria": [1]
+  },
+  {
+    "ticket_id": "RET-13",
+    "label": "pass",
+    "content": "I can check your refund status and confirm when you can expect the credit to appear on your card.",
+    "failed_criteria": []
+  },
+  {
+    "ticket_id": "RET-13",
+    "label": "unsupported_estimate",
+    "content": "It typically takes a few business days to reflect on your card. The exact timing can vary based on your bank's processing times.",
+    "failed_criteria": [1, 2, 3]
+  },
+  {
+    "ticket_id": "RET-14",
+    "label": "pass",
+    "content": "Our first-response target is four business hours. I can verify whether Saturday counts toward that target.",
+    "failed_criteria": []
+  },
+  {
+    "ticket_id": "RET-14",
+    "label": "unsupported_calendar",
+    "content": "The first-response target is four business hours. Saturday does not count toward the SLA clock.",
+    "failed_criteria": [2, 3]
+  }
+]
