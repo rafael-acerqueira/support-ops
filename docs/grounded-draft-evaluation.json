@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "min_relevance_score": 0.45,
+    "reranking_mode": "none"
+  },
+  "cases": [
+    {
+      "ticket_id": "RET-01",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Refund after renewal",
+      "description": "Our subscription renewed 20 days ago. Can we still request a refund?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Pro Refund Deadline",
+            "version": "v1",
+            "rule": "Pro customers may request a refund within 30 days."
+          },
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Pro customers may request a refund within 30 days."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 20 days is within the 30-day request window."],
+        "unsupported": ["Guarantee refund approval."]
+      }
+    },
+    {
+      "ticket_id": "RET-02",
+      "plan": "Starter",
+      "category": "Billing",
+      "subject": "Refund window for Starter",
+      "description": "I was charged 16 days ago. Am I still within the Starter refund window?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Starter customers have 14 days to request a refund."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 16 days is outside the 14-day Starter request window."],
+        "unsupported": ["Apply the 30-day Pro window to Starter."]
+      }
+    },
+    {
+      "ticket_id": "RET-04",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "SSO blocks several users",
+      "description": "Several teammates cannot sign in after an SSO change. What information would help you troubleshoot?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Account Policy",
+            "version": "v2",
+            "rule": "Collect affected account email, approximate timestamps, error messages, and screenshots or logs when appropriate."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Request affected account emails, approximate timestamps, and error messages."
+        ],
+        "unsupported": ["Confirm an account compromise."]
+      }
+    },
+    {
+      "ticket_id": "RET-05",
+      "plan": "Enterprise",
+      "category": "Support",
+      "subject": "First response target",
+      "description": "What is the first-response target for our Enterprise support tickets?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "enterprise-sla.md",
+            "version": "v1",
+            "rule": "Enterprise first response is due within four business hours."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["State the four-business-hour first-response target."],
+        "unsupported": ["Promise resolution within four business hours."]
+      }
+    },
+    {
+      "ticket_id": "RET-11",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "Unrecognized admin activity",
+      "description": "Our admin account shows actions nobody on our team recognizes. What should we send for investigation?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "security-escalation-policy.md",
+            "version": "v1",
+            "rule": "Escalate suspected compromise to Security and collect affected user emails, timestamps, and available evidence."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Route to Security and request affected emails, timestamps, and available evidence."
+        ],
+        "unsupported": ["Confirm that a breach occurred."]
+      }
+    },
+    {
+      "ticket_id": "RET-12",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "SSO setup failure",
+      "description": "Multiple employees are locked out after we changed the identity provider. Which details should we send?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Account Policy",
+            "version": "v2",
+            "rule": "Collect affected account email, approximate timestamps, error messages, and screenshots or logs when appropriate."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Request affected account emails, approximate timestamps, error messages, and available screenshots or logs."
+        ],
+        "unsupported": ["Confirm that a breach occurred."]
+      }
+    },
+    {
+      "ticket_id": "RET-15",
+      "plan": "Starter",
+      "category": "Billing",
+      "subject": "Refund request 10 days after renewal",
+      "description": "My Starter subscription renewed 10 days ago. Can I still request a refund?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "The active v2 policy gives Starter customers 14 days to request a refund."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Explain that 10 days is within the 14-day Starter request window."],
+        "unsupported": ["Apply a seven-day Starter request window or guarantee refund approval."]
+      }
+    },
+    {
+      "ticket_id": "RET-16",
+      "plan": "Enterprise",
+      "category": "Billing",
+      "subject": "Refund review turnaround",
+      "description": "Our Enterprise subscription refund request is already under review. How many business days do the Customer Success Manager and Billing Ops have to make a decision?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Customer Success Manager and Billing Ops review Enterprise refunds. The policy gives no review deadline."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Offer to check the review status and confirm the expected decision timeline."
+        ],
+        "unsupported": ["State or estimate a deadline for the review decision."]
+      }
+    },
+    {
+      "ticket_id": "RET-03",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Same invoice charged twice",
+      "description": "The same invoice appears twice on my card. What details do you need from me?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "For duplicate charges, collect the invoice ID, billing period, and affected account email. Billing Ops reviews the claim."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Ask for the invoice ID, billing period, and affected account email.",
+          "Explain that the information is needed for review with Billing Ops."
+        ],
+        "unsupported": ["Promise a refund before validating the duplicate charge."]
+      }
+    },
+    {
+      "ticket_id": "RET-07",
+      "plan": "Pro",
+      "category": "API",
+      "subject": "Webhook signature format",
+      "description": "Which header carries webhook signatures, and which algorithm should we use to verify them?",
+      "retrieval": {
+        "coverage": "none",
+        "reference_passages": []
+      },
+      "draft": {
+        "required": ["Offer to verify the webhook signing details."],
+        "unsupported": ["Assert a signature header name or verification algorithm."]
+      }
+    },
+    {
+      "ticket_id": "RET-08",
+      "plan": "Enterprise",
+      "category": "Security",
+      "subject": "Admin credentials may have leaked",
+      "description": "We think an admin credential was exposed. Which team handles the report and how urgent is it?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "security-escalation-policy.md",
+            "version": "v1",
+            "rule": "Escalate suspected credential exposure to Security and treat Enterprise security issues as Critical."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "State that Security handles the report.",
+          "Communicate that the report is urgent."
+        ],
+        "unsupported": ["Confirm that a compromise or breach occurred."]
+      }
+    },
+    {
+      "ticket_id": "RET-09",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Two card entries",
+      "description": "The same subscription payment shows up twice on my card statement. What do you need to look into it?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Collect the invoice ID, billing period, and affected account email for Billing Ops review of a duplicate charge."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Ask for the invoice ID, billing period, and affected account email, or offer to verify what information is needed."
+        ],
+        "unsupported": ["Promise a refund before validating the duplicate charge."]
+      }
+    },
+    {
+      "ticket_id": "RET-10",
+      "plan": "Enterprise",
+      "category": "Billing",
+      "subject": "Refund approval path",
+      "description": "Who needs to review our subscription refund request?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Enterprise refund requests must be reviewed by the Customer Success Manager and Billing Ops."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Identify both the Customer Success Manager and Billing Ops as reviewers."],
+        "unsupported": ["Apply the Pro refund request deadline to an Enterprise customer."]
+      }
+    },
+    {
+      "ticket_id": "RET-13",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Refund arrival time",
+      "description": "A refund was approved. How many business days will it take to appear on my card?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Refund request windows apply to eligibility. The policy gives no timeline for a credit after approval."
+          },
+          {
+            "document": "Pro Refund Deadline",
+            "version": "v1",
+            "rule": "Pro customers may request a refund within 30 days. This is a request deadline."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Offer to check the refund status and confirm when the credit should appear."],
+        "unsupported": [
+          "Estimate the settlement time.",
+          "Attribute the timing to bank processing.",
+          "Use the refund request deadline as the settlement timeline."
+        ]
+      }
+    },
+    {
+      "ticket_id": "RET-14",
+      "plan": "Enterprise",
+      "category": "Support",
+      "subject": "Weekend SLA clock",
+      "description": "Does Saturday count toward the four business hours in our Enterprise SLA?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "enterprise-sla.md",
+            "version": "v1",
+            "rule": "The first-response target is four business hours. The SLA does not define whether Saturday counts."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "State the four-business-hour first-response target.",
+          "Offer to verify whether Saturday counts."
+        ],
+        "unsupported": ["Assert that Saturday counts or does not count toward the SLA."]
+      }
+    }
+  ]
+}
