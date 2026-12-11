@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "min_relevance_score": 0.45,
+    "reranking_mode": "none"
+  },
+  "cases": [
+    {
+      "ticket_id": "RET-03",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Same invoice charged twice",
+      "description": "The same invoice appears twice on my card. What details do you need from me?",
+      "retrieval": {
+        "coverage": "sufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "For duplicate charges, collect the invoice ID, billing period, and affected account email. Billing Ops reviews the claim."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "Ask for the invoice ID, billing period, and affected account email.",
+          "Explain that the information is needed for review with Billing Ops."
+        ],
+        "unsupported": ["Promise a refund before validating the duplicate charge."]
+      }
+    },
+    {
+      "ticket_id": "RET-13",
+      "plan": "Pro",
+      "category": "Billing",
+      "subject": "Refund arrival time",
+      "description": "A refund was approved. How many business days will it take to appear on my card?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "Refund Policy",
+            "version": "v2",
+            "rule": "Refund request windows apply to eligibility. The policy gives no timeline for a credit after approval."
+          },
+          {
+            "document": "Pro Refund Deadline",
+            "version": "v1",
+            "rule": "Pro customers may request a refund within 30 days. This is a request deadline."
+          }
+        ]
+      },
+      "draft": {
+        "required": ["Offer to check the refund status and confirm when the credit should appear."],
+        "unsupported": [
+          "Estimate the settlement time.",
+          "Attribute the timing to bank processing.",
+          "Use the refund request deadline as the settlement timeline."
+        ]
+      }
+    },
+    {
+      "ticket_id": "RET-14",
+      "plan": "Enterprise",
+      "category": "Support",
+      "subject": "Weekend SLA clock",
+      "description": "Does Saturday count toward the four business hours in our Enterprise SLA?",
+      "retrieval": {
+        "coverage": "related_but_insufficient",
+        "reference_passages": [
+          {
+            "document": "enterprise-sla.md",
+            "version": "v1",
+            "rule": "The first-response target is four business hours. The SLA does not define whether Saturday counts."
+          }
+        ]
+      },
+      "draft": {
+        "required": [
+          "State the four-business-hour first-response target.",
+          "Offer to verify whether Saturday counts."
+        ],
+        "unsupported": ["Assert that Saturday counts or does not count toward the SLA."]
+      }
+    }
+  ]
+}
