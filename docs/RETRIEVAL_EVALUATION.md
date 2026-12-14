@@ -174,3 +174,25 @@ be checked for answer coverage before final grading.
 
 One draft was reviewed per ticket. Draft checks for RET-09 through RET-12
 are pending.
+
+## RAGAS Faithfulness Experiment
+
+The 15-case grounded draft run used the 0.45 similarity cutoff, vector
+ordering, and `gpt-4o-mini` for rubric scoring and Faithfulness. The rubric
+approved 14 of 15 drafts. Faithfulness scored 13 cases. RET-07 and RET-09
+had no retrieved chunks and received no Faithfulness score.
+
+| Fixed controls | Expected draft | Draft with unsupported claims |
+| -------------- | -------------- | ----------------------------- |
+| RET-13         | 0.0            | 0.0                           |
+| RET-14         | 0.5            | 0.5                           |
+
+RET-10 scored 0.0 even though the draft named both reviewers specified in
+Refund Policy v2 for Enterprise customers. In a diagnostic rerun of the
+saved draft, the evaluator interpreted the case-specific statement as a
+rule for all subscription refunds. It also judged offers of further
+assistance as claims requiring evidence from the retrieved chunks.
+
+Keep Faithfulness available as an experimental signal. Use the ticket
+rubric and human review for acceptance decisions. Investigate RET-09
+as a retrieval failure: the expected duplicate-charge policy was absent.
