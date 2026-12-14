@@ -47,6 +47,9 @@ cross-encoder = [
     "torch",
     "sentence-transformers>=6.3.0",
 ]
+evaluation = [
+    "ragas>=0.4.4",
+]
 
 [tool.uv.sources]
 torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
